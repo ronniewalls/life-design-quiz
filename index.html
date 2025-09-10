@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Are You Living a Life by Design? | Mpowered Journey</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #759ba4 0%, #455c74 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .quiz-header {
+            background: linear-gradient(135deg, #759ba4, #455c74);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .quiz-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .quiz-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            background: rgba(255,255,255,0.2);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #d1772f;
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .quiz-content {
+            padding: 40px;
+        }
+
+        .question-container {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .question-container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-number {
+            color: #d1772f;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            font-size: 1.5rem;
+            color: #455c74;
+            margin-bottom: 30px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .answer-option {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .answer-option:hover {
+            background: #759ba4;
+            color: white;
+            border-color: #759ba4;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(117,155,164,0.3);
+        }
+
+        .answer-option.selected {
+            background: #d1772f;
+            color: white;
+            border-color: #d1772f;
+            box-shadow: 0 8px 25px rgba(209,119,47,0.3);
+        }
+
+        .answer-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .nav-button {
+            background: #759ba4;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-button:hover {
+            background: #455c74;
+            transform: translateY(-2px);
+        }
+
+        .nav-button:disabled {
+            background: #e9ecef;
+            color: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .next-button {
+            background: #d1772f;
+        }
+
+        .next-button:hover {
+            background: #bf6a29;
+        }
+
+        .results-container {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .results-container.show {
+            display: block;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        .result-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .result-title {
+            font-size: 2.2rem;
+            color: #455c74;
+            font-weight: bold;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .result-description {
+            font-size: 1.2rem;
+            color: #000000;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #759ba4, #455c74);
+            color: white;
+            padding: 40px;
+            border-radius: 12px;
+            margin-top: 30px;
+        }
+
+        .cta-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .cta-text {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            background: #d1772f;
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background: #bf6a29;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(209,119,47,0.4);
+        }
+
+        .restart-button {
+            background: transparent;
+            color: #759ba4;
+            border: 2px solid #759ba4;
+            margin-top: 20px;
+        }
+
+        .restart-button:hover {
+            background: #759ba4;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .quiz-title {
+                font-size: 2rem;
+            }
+            
+            .quiz-subtitle {
+                font-size: 1rem;
+            }
+            
+            .question-text {
+                font-size: 1.3rem;
+            }
+            
+            .quiz-content {
+                padding: 20px;
+            }
+            
+            .quiz-header {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <div class="quiz-header">
+            <h1 class="quiz-title">Are You Living a Life by Design?</h1>
+            <p class="quiz-subtitle">Discover if you're intentionally creating the life you want or just letting life happen to you</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="quiz-content">
+            <!-- Question 1 -->
+            <div class="question-container active" id="question1">
+                <div class="question-number">Question 1 of 10</div>
+                <div class="question-text">When you wake up each morning, how do you typically feel about the day ahead?</div>
+                <div class="answer-option" data-value="3" onclick="selectAnswer(this, 1)">
+                    <div class="answer-text">Excited and purposeful - I know exactly what I want to accomplish and why</div>
+                </div>
+                <div class="answer-option" data-value="2" onclick="selectAnswer(this, 1)">
+                    <div class="answer-text">Generally positive but not always clear on my priorities</div>
+                </div>
+                <div class="answer-option" data-value="1" onclick="selectAnswer(this, 1)">
+                    <div class="answer-text">Overwhelmed or just going through the motions</div>
+                </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="question-container" id="question2">
+                <div class="question-number">Question 2 of 10</div>
+                <div class="question-text">How often do you check in on your long-term goals and dreams?</div>
+                <div class="answer-option" data-value="3" onclick="selectAnswer(this, 2)">
+                    <div class="answer-text">Weekly or monthly - I have a regular system for reviewing and adjusting my goals</div>
+                </div>
+                <div class="answer-option" data-value="2" onclick="selectAnswer(this, 2)">
+                    <div class="answer-text">Every few months when something reminds me</div>
+                </div>
+                <div class="answer-option" data-value="1" onclick="selectAnswer(this, 2)">
+                    <div class="answer-text">Rarely or never - I'm too busy dealing with daily life</div>
+                </div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="question-container" id="question3">
+                <div class="question-number">Question 3 of 10</div>
+                <div class="question-text">When faced with a big decision, what's your primary approach?</div>
+                <div class="answer-option" data-value="3" onclick="selectAnswer(this, 3)">
+                    <div class="answer-text">I evaluate it against my values and long-term vision first</div>
+                </div>
+                <div class="answer-option" data-value="2" onclick="selectAnswer(this, 3)">
+                    <div class="answer-text">I consider pros and cons but don't always have a clear framework</div>
+                </div>
+                <div class="answer-option" data-value="1" onclick="selectAnswer(this, 3)">
+                    <div class="answer-text">I usually go with my gut or what feels easiest in the moment</div>
+                </div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="question-container" id="question4">
+                <div class="question-number">Question 4 of 10</div>
+                <div class="question-text">How well does your current lifestyle align with your values?</div>
+                <div class="answer-option" data-value="3" onclick="selectAnswer(this, 4)">
+                    <div class="answer-text">Very well - I can clearly see how my daily choices reflect what matters most to me</div>
+                </div>
+                <div class="answer-option" data-value="2" onclick="selectAnswer(this, 4)">
+                    <div class="answer-text">Somewhat - there are areas where I'd like better alignment</div>
+                </div>
+                <div class="answer-option" data-value="1" onclick="selectAnswer(this, 4)">
+                    <div class="answer-text">Not very well - I often feel like I'm compromising my values</div>
+                </div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="question-container" id="question5">
+                <div class="question-number">Question 5 of 10</div>
+                <div class="question-text">When someone asks what you want to be doing in 5-10 years, how do you respond?</div>
+                <div class="answer-option" data-value="3" onclick="selectAnswer(this, 5)">
+                    <div class="answer-text">I have a clear, detailed vision that excites me</div>
+                </div>
+                <div class="answer-option" data-value="2" onclick="selectAnswer(this, 5)">
+                    <div class="answer-text">I have some ideas but they're not fully developed</div>
+                </div>
+                <div class="answer-option" data-value="1" onclick="selectAnswer(this, 5)">
+                    <div class="answer-text">I'm not sure - I'm focused on just getting through today</div>
+                </div>
+            </div>
+
+            <!-- Question 6 -->
+            <div class="question-container" id="question6">
+                <div class="question-number">Question 6 of 10</div>
+                <div class="question-text">How do you typically spend your free time?</div>
+                <div class="answer-option" data-value="3" onclick="selectAnswer(this, 6)">
+                    <div class="answer-text">On activities that energize me and align with my goals and relationships</div>
+                </div>
+                <div class="answer-option" data-value="2" onclick="selectAnswer(this, 6)">
+                    <div class="answer-text">A mix of meaningful activities and mindless relaxation</div>
+                </div>
+                <div class="answer-option" data-value="1" onclick="selectAnswer(this, 6)">
+                    <div class="answer-text">Usually scrolling, watching TV, or whatever's easiest</div>
+                </div>
+            </div>
+
+            <!-- Question 7 -->
+            <div class="question-container" id="question7">
+                <div class="question-number">Question 7 of 10</div>
+                <div class="question-text">When you think about your relationships, how intentional are you about nurturing them?</div>
+                <div class="answer-option" data-value="3" onclick="selectAnswer(this, 7)">
+                    <div class="answer-text">Very intentional - I regularly invest time and energy into my most important relationships</div>
+                </div>
+                <div class="answer-option" data-value="2" onclick="selectAnswer(this, 7)">
+                    <div class="answer-text">Somewhat intentional - I try but don't always follow through</div>
+                </div>
+                <div class="answer-option" data-value="1" onclick="selectAnswer(this, 7)">
+                    <div class="answer-text">Not very - I assume good relationships will maintain themselves</div>
+                </div>
+            </div>
+
+            <!-- Question 8 -->
+            <div class="question-container" id="question8">
+                <div class="question-number">Question 8 of 10</div>
+                <div class="question-text">How often do you say "yes" to things that don't align with your priorities?</div>
+                <div class="answer-option" data-value="3" onclick="selectAnswer(this, 8)">
+                    <div class="answer-text">Rarely - I've learned to say no to protect what matters most</div>
+                </div>
+                <div class="answer-option" data-value="2" onclick="selectAnswer(this, 8)">
+                    <div class="answer-text">Sometimes - I'm still working on setting better boundaries</div>
+                </div>
+                <div class="answer-option" data-value="1" onclick="selectAnswer(this, 8)">
+                    <div class="answer-text">Often - I struggle to say no and end up overcommitted</div>
+                </div>
+            </div>
+
+            <!-- Question 9 -->
+            <div class="question-container" id="question9">
+                <div class="question-number">Question 9 of 10</div>
+                <div class="question-text">When you reflect on the past year, what's your overall feeling?</div>
+                <div class="answer-option" data-value="3" onclick="selectAnswer(this, 9)">
+                    <div class="answer-text">Proud and fulfilled - I made meaningful progress on what matters most</div>
+                </div>
+                <div class="answer-option" data-value="2" onclick="selectAnswer(this, 9)">
+                    <div class="answer-text">Mixed - some progress but also some regrets about time wasted</div>
+                </div>
+                <div class="answer-option" data-value="1" onclick="selectAnswer(this, 9)">
+                    <div class="answer-text">Frustrated - the year flew by without much intentional progress</div>
+                </div>
+            </div>
+
+            <!-- Question 10 -->
+            <div class="question-container" id="question10">
+                <div class="question-number">Question 10 of 10</div>
+                <div class="question-text">How would you describe your approach to personal growth and learning?</div>
+                <div class="answer-option" data-value="3" onclick="selectAnswer(this, 10)">
+                    <div class="answer-text">I have a systematic approach and regularly invest in developing myself</div>
+                </div>
+                <div class="answer-option" data-value="2" onclick="selectAnswer(this, 10)">
+                    <div class="answer-text">I learn when opportunities arise but don't have a consistent plan</div>
+                </div>
+                <div class="answer-option" data-value="1" onclick="selectAnswer(this, 10)">
+                    <div class="answer-text">I'm too busy to focus on personal development right now</div>
+                </div>
+            </div>
+
+            <div class="quiz-navigation">
+                <button class="nav-button" id="prevButton" onclick="previousQuestion()" disabled>Previous</button>
+                <span id="questionProgress">Question 1 of 10</span>
+                <button class="nav-button next-button" id="nextButton" onclick="nextQuestion()" disabled>Next</button>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-container" id="results">
+            <div id="resultContent"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentQuestion = 1;
+        let answers = {};
+        const totalQuestions = 10;
+
+        function selectAnswer(element, questionNum) {
+            // Remove selected class from all options in this question
+            const questionContainer = document.getElementById(`question${questionNum}`);
+            const allOptions = questionContainer.querySelectorAll('.answer-option');
+            allOptions.forEach(opt => opt.classList.remove('selected'));
+            
+            // Add selected class to clicked option
+            element.classList.add('selected');
+            
+            // Store answer
+            answers[questionNum] = parseInt(element.dataset.value);
+            
+            // Enable next button
+            document.getElementById('nextButton').disabled = false;
+            
+            // Update progress
+            updateProgress();
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < totalQuestions) {
+                // Hide current question
+                document.getElementById(`question${currentQuestion}`).classList.remove('active');
+                
+                // Show next question
+                currentQuestion++;
+                document.getElementById(`question${currentQuestion}`).classList.add('active');
+                
+                // Update navigation
+                updateNavigation();
+                updateProgress();
+            } else {
+                // Show results directly
+                showResults();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 1) {
+                // Hide current question
+                document.getElementById(`question${currentQuestion}`).classList.remove('active');
+                
+                // Show previous question
+                currentQuestion--;
+                document.getElementById(`question${currentQuestion}`).classList.add('active');
+                
+                // Update navigation
+                updateNavigation();
+                updateProgress();
+            }
+        }
+
+        function updateNavigation() {
+            const prevButton = document.getElementById('prevButton');
+            const nextButton = document.getElementById('nextButton');
+            const progress = document.getElementById('questionProgress');
+            
+            // Update previous button
+            prevButton.disabled = currentQuestion === 1;
+            
+            // Update next button
+            nextButton.disabled = !answers[currentQuestion];
+            nextButton.textContent = currentQuestion === totalQuestions ? 'Get Results' : 'Next';
+            
+            // Update progress text
+            progress.textContent = `Question ${currentQuestion} of ${totalQuestions}`;
+        }
+
+        function updateProgress() {
+            const progressFill = document.getElementById('progressFill');
+            const answeredQuestions = Object.keys(answers).length;
+            const progressPercentage = (answeredQuestions / totalQuestions) * 100;
+            progressFill.style.width = `${progressPercentage}%`;
+        }
+
+        function showResults() {
+            // Hide quiz content
+            document.querySelector('.quiz-content').style.display = 'none';
+            
+            // Calculate score
+            const topAnswers = Object.values(answers).filter(value => value === 3).length;
+            
+            // Determine result (no personalized name since no email capture)
+            let resultIcon, resultTitle, resultDescription, ctaTitle, ctaText;
+            
+            if (topAnswers >= 8) {
+                resultIcon = '🌟';
+                resultTitle = `You're Almost Living Your Life by Design!`;
+                resultDescription = "Congratulations! You're already very intentional about creating the life you want. You have clear goals, strong values alignment, and good systems in place. With just a few tweaks, you can move from 'almost' to 'absolutely' living by design.";
+                ctaTitle = "Ready to Fine-Tune Your Life Design?";
+                ctaText = "You're so close to mastering intentional living. Let us help you identify those final gaps and create systems that will keep you on track for years to come.";
+            } else {
+                resultIcon = '🎯';
+                resultTitle = `You Aren't Living Your Life by Design`;
+                resultDescription = "Don't worry - you're not alone! Most people find themselves reacting to life rather than creating it. The good news is that you're now aware, and awareness is the first step toward transformation. With the right tools and systems, you can shift from reactive to intentional living.";
+                ctaTitle = "Ready to Start Living by Design?";
+                ctaText = "It's time to stop letting life happen to you and start creating the life you actually want. We'll show you exactly how to build a life filled with purpose, alignment, and connection.";
+            }
+            
+            // Display results
+            document.getElementById('resultContent').innerHTML = `
+                <div class="result-icon">${resultIcon}</div>
+                <h2 class="result-title">${resultTitle}</h2>
+                <p class="result-description">${resultDescription}</p>
+                
+                <div class="cta-section">
+                    <h3 class="cta-title">${ctaTitle}</h3>
+                    <p class="cta-text">${ctaText}</p>
+                    <a href="#" class="cta-button" onclick="redirectToProgram()">Learn About Our Program</a>
+                </div>
+                
+                <button class="nav-button restart-button" onclick="restartQuiz()">Take Quiz Again</button>
+            `;
+            
+            // Show results
+            document.getElementById('results').classList.add('show');
+        }
+
+        function restartQuiz() {
+            // Reset variables
+            currentQuestion = 1;
+            answers = {};
+            
+            // Hide results
+            document.getElementById('results').classList.remove('show');
+            
+            // Show quiz content
+            document.querySelector('.quiz-content').style.display = 'block';
+            
+            // Reset all questions
+            for (let i = 1; i <= totalQuestions; i++) {
+                const questionContainer = document.getElementById(`question${i}`);
+                questionContainer.classList.remove('active');
+                
+                // Remove selected states
+                const options = questionContainer.querySelectorAll('.answer-option');
+                options.forEach(opt => opt.classList.remove('selected'));
+            }
+            
+            // Show first question
+            document.getElementById('question1').classList.add('active');
+            
+            // Reset navigation
+            updateNavigation();
+            
+            // Reset progress
+            document.getElementById('progressFill').style.width = '0%';
+        }
+
+        function redirectToProgram() {
+            // Replace with your actual program URL
+            window.open('https://www.mpoweredjourney.com', '_blank');
+        }
+
+        // Initialize
+        updateNavigation();
+    </script>
+</body>
+</html>
